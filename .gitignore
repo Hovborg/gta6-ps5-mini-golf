@@ -1,0 +1,14 @@
+# Keep local sessions and captures outside the published guide.
+/local/
+/work/
+/.env*
+*.key
+*.pem
+*.pfx
+*.log
+*.npz
+*.avi
+.DS_Store
+Thumbs.db
+__pycache__/
+.venv/

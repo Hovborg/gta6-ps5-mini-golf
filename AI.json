@@ -1,0 +1,682 @@
+{
+  "format_version": 1,
+  "game": "Grand Theft Auto VI",
+  "platform": "PS5",
+  "mode": "Story Mode, solo, Full Course",
+  "guide": "docs/setup.md",
+  "control": {
+    "default": "Advice only. Get explicit permission for live shots. Keep human override active.",
+    "player": "Travel, pay for Full Course, move to the ball and manage the camera. Stop on the mat or beside the ball.",
+    "agent": "Check the course, hole, lie, Aim prompt and neutral controller. Match the aim photo, take one shot and yield immediately. Get a fresh view and verify the result.",
+    "interrupt": "Cancel on manual input, stop, vision loss, stale controller data, a reconnect or a competing session. Never replay a cancelled shot.",
+    "vision": "Capture card only. We used RØDE Streamer X at 1080p60, analysed at 1280x720. PsConnector carried controller input only.",
+    "swing": "Hold L2. Adjust with the right stick. Pull the left stick back, then push it forward to strike. Return to neutral. Recheck the ball and score.",
+    "focus": "L3 + R3 to inspect contours. Use R3 for the camera shown on screen. Check moving obstacles over multiple frames.",
+    "pacing": "Watch the real-time clock for Rookie. Keep both Pro rounds on one in-game day, without loading a save between them."
+  },
+  "challenges": [
+    {
+      "name": "Golf Rookie",
+      "sports_number": 2,
+      "holes": 18,
+      "one_course": true,
+      "real_seconds_strictly_under": 1800,
+      "max_relative_to_par": -3,
+      "proof": "images/results/golf-rookie.png"
+    },
+    {
+      "name": "Golf Pro",
+      "sports_number": 6,
+      "holes_per_course": 18,
+      "both_courses": true,
+      "same_in_game_day": true,
+      "max_relative_to_par_each": 0,
+      "proof": "images/results/golf-pro.png"
+    },
+    {
+      "name": "Double Hole In One",
+      "sports_number": 10,
+      "consecutive_aces": 2,
+      "same_round": true,
+      "proof": "images/results/double-hole-in-one.png"
+    }
+  ],
+  "notes": {
+    "aim": "Center line x=640 at 1280x720. Match landmarks from the same ball position. No calibrated angle in degrees.",
+    "reference": "Shot number counts physical swings on that hole. Check the context before using the photo. Failed shots are marked.",
+    "power": "Approximate fill of the right-hand arc near impact. We used the third-highest reading to ignore isolated spikes. Allow a few percentage points. Calibrate for local lag.",
+    "reader": "meter.py",
+    "timing": "Recorded backswing seconds are observations on one system. Measure the live meter instead of waiting a fixed time.",
+    "score": "Scorecard strokes include penalties and the game's finishing-hole awards. The recorded powers list covers physical swings only. A null value means missing footage.",
+    "example": "examples/frontier-12.csv",
+    "example_fields": ["elapsed_seconds", "visible_arc_pct"],
+    "example_delimiter": ";",
+    "example_has_header": false
+  },
+  "courses": [
+    {
+      "id": "king-gator",
+      "name": "King Gator Adventure Golf",
+      "location": "Buckskin Swamp",
+      "par": 42,
+      "rookie_max_strokes": 39,
+      "pro_max_strokes": 42,
+      "recorded_strokes": 40,
+      "proof": "images/results/king-gator-40.png",
+      "holes": [
+        {
+          "hole": 1,
+          "name": "Pink Flamingos",
+          "par": 2,
+          "score": 1,
+          "cue": "Aim at the cup line past the flamingos. The right edge feeds the ball back.",
+          "aim": "images/king-gator/01.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 67,
+            "backswing_seconds": 1.274,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [67]
+        },
+        {
+          "hole": 2,
+          "name": "Airboat Ride",
+          "par": 2,
+          "score": 2,
+          "cue": "Wait for the gap below the propeller hub. A short putt finished it.",
+          "aim": "images/king-gator/02.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 28,
+            "backswing_seconds": 0.545,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [28, 30]
+        },
+        {
+          "hole": 3,
+          "name": "Frog Chorus",
+          "par": 3,
+          "score": 1,
+          "cue": "Pass the frog on the left. Let the bank turn the ball.",
+          "aim": "images/king-gator/03.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 62,
+            "backswing_seconds": 1.208,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [62]
+        },
+        {
+          "hole": 4,
+          "name": "Swamp Shelter",
+          "par": 3,
+          "score": 2,
+          "cue": "Bank off the left rail before the rock. Leave room for the return putt.",
+          "aim": "images/king-gator/04.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 95,
+            "backswing_seconds": 1.827,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [95, 27]
+        },
+        {
+          "hole": 5,
+          "name": "Loop de Loop",
+          "par": 2,
+          "score": 2,
+          "cue": "Square up to the loop entrance. At 72% the ball came back. At 95% it cleared.",
+          "aim": "images/king-gator/05.png",
+          "focus": "images/king-gator/05-focus.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 95,
+            "backswing_seconds": 1.825,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [95, null]
+        },
+        {
+          "hole": 6,
+          "name": "Palm Spiral",
+          "par": 2,
+          "score": 2,
+          "cue": "Play high off the left side to get around the palm.",
+          "aim": "images/king-gator/06.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 84,
+            "backswing_seconds": 1.612,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [84, 25]
+        },
+        {
+          "hole": 7,
+          "name": "Gator’s Lair",
+          "par": 2,
+          "score": 5,
+          "cue": "Two rollbacks, even at 99%. From the back edge, aim farther outside. Stay on the planks when walking.",
+          "aim": "images/king-gator/07.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 90,
+            "backswing_seconds": 1.752,
+            "outcome": "rollback"
+          },
+          "recorded_swings_pct": [90, 99, 98, 39, 31],
+          "recovery": {
+            "swing": 3,
+            "lie": "back edge",
+            "aim": "images/king-gator/07-recovery.png",
+            "observed_power_pct": 98
+          }
+        },
+        {
+          "hole": 8,
+          "name": "Boat Wreck",
+          "par": 2,
+          "score": 2,
+          "cue": "Use the right end of the white curve to clear the wreck.",
+          "aim": "images/king-gator/08.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 64,
+            "backswing_seconds": 1.242,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [64, 22]
+        },
+        {
+          "hole": 9,
+          "name": "Target Practice",
+          "par": 3,
+          "score": 3,
+          "cue": "Hit the disc. Follow the colour of the opening to find the exit. Use Focus in the shadow.",
+          "aim": "images/king-gator/09.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 80,
+            "backswing_seconds": 1.545,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [80, 53, 45]
+        },
+        {
+          "hole": 10,
+          "name": "Rocky Road",
+          "par": 2,
+          "score": 5,
+          "cue": "Four balls rolled back. From the back edge, move the line right to reach the middle channel.",
+          "aim": "images/king-gator/10.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 80,
+            "backswing_seconds": 1.532,
+            "outcome": "rollback"
+          },
+          "recorded_swings_pct": [80, 87, 98, 76, 92],
+          "recovery": {
+            "swing": 5,
+            "lie": "back edge",
+            "aim": "images/king-gator/10-recovery.png",
+            "observed_power_pct": 92
+          }
+        },
+        {
+          "hole": 11,
+          "name": "Rock and a Hard Place",
+          "par": 2,
+          "score": 2,
+          "cue": "Pass left of the boulder. The second shot was a tap.",
+          "aim": "images/king-gator/11.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 78,
+            "backswing_seconds": 1.481,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [78, 19]
+        },
+        {
+          "hole": 12,
+          "name": "Winding Ravine",
+          "par": 2,
+          "score": 1,
+          "cue": "Bank off the left wood into the ravine. Let the ball run.",
+          "aim": "images/king-gator/12.png",
+          "focus": "images/king-gator/12-focus.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 95,
+            "backswing_seconds": 1.835,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [95]
+        },
+        {
+          "hole": 13,
+          "name": "The Slick Pelican",
+          "par": 3,
+          "score": 1,
+          "cue": "Line up with the outer blue end of the pelican base. The curve does the rest.",
+          "aim": "images/king-gator/13.png",
+          "focus": "images/king-gator/13-focus.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 71,
+            "backswing_seconds": 1.385,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [71]
+        },
+        {
+          "hole": 14,
+          "name": "The Cage",
+          "par": 2,
+          "score": 2,
+          "cue": "Pass just left of the post while the cage is up. Check the gap each time.",
+          "aim": "images/king-gator/14.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 66,
+            "backswing_seconds": 1.277,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [66, 18]
+        },
+        {
+          "hole": 15,
+          "name": "Feeding Time",
+          "par": 2,
+          "score": 3,
+          "cue": "Take the ramp close to the rock. Our second ball stopped against it.",
+          "aim": "images/king-gator/15.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 74,
+            "backswing_seconds": 1.439,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [74, 48, 50]
+        },
+        {
+          "hole": 16,
+          "name": "Fork in the Road",
+          "par": 3,
+          "score": 1,
+          "cue": "Ride the left wood up the slope. Check the crest in Focus.",
+          "aim": "images/king-gator/16.png",
+          "focus": "images/king-gator/16-focus.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 88,
+            "backswing_seconds": 1.697,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [88]
+        },
+        {
+          "hole": 17,
+          "name": "Snake Pit",
+          "par": 3,
+          "score": 2,
+          "cue": "Aim at the corner of the raised plank. Leave the ball short of the next rise.",
+          "aim": "images/king-gator/17.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 69,
+            "backswing_seconds": 1.342,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [69, 18]
+        },
+        {
+          "hole": 18,
+          "name": "King Gator",
+          "par": 2,
+          "score": 3,
+          "cue": "Centre on the yellow arrows. One swing into the mouth scored three.",
+          "aim": "images/king-gator/18.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 76,
+            "backswing_seconds": 1.473,
+            "outcome": "three strokes awarded"
+          },
+          "recorded_swings_pct": [76]
+        }
+      ]
+    },
+    {
+      "id": "frontier",
+      "name": "Frontier Adventure Golf",
+      "location": "Waning Sands",
+      "par": 43,
+      "rookie_max_strokes": 40,
+      "pro_max_strokes": 43,
+      "recorded_strokes": 35,
+      "proof": "images/results/frontier-35.png",
+      "holes": [
+        {
+          "hole": 1,
+          "name": "High Noon",
+          "par": 2,
+          "score": 1,
+          "cue": "Use the right side to avoid the cannon. Six on our first visit, one this time.",
+          "aim": "images/frontier/01.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 76,
+            "backswing_seconds": 1.931,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [76]
+        },
+        {
+          "hole": 2,
+          "name": "Gallows Hill",
+          "par": 2,
+          "score": 2,
+          "cue": "Aim up the left side of the rise. A soft shot rolls back.",
+          "aim": "images/frontier/02.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 93,
+            "backswing_seconds": 1.81,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [93, 24]
+        },
+        {
+          "hole": 3,
+          "name": "Mine Shaft",
+          "par": 3,
+          "score": 3,
+          "cue": "Use the worn rail at the mine entrance. Let it run down. Our 46% putt went long.",
+          "aim": "images/frontier/03.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 81,
+            "backswing_seconds": 1.558,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [81, 46, 24]
+        },
+        {
+          "hole": 4,
+          "name": "Runaway Train",
+          "par": 2,
+          "score": 3,
+          "cue": "Straight at the dark hole in the snow bounced into the blocks. Recover through the gap on the left.",
+          "aim": "images/frontier/04.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 66,
+            "backswing_seconds": 1.277,
+            "outcome": "bounced into blocks"
+          },
+          "recorded_swings_pct": [66, 46, 36]
+        },
+        {
+          "hole": 5,
+          "name": "Blasting Zone",
+          "par": 2,
+          "score": 2,
+          "cue": "Aim just left of the dynamite. A weak shot drops into the bowl.",
+          "aim": "images/frontier/05.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 87,
+            "backswing_seconds": 2.186,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [87, 31]
+        },
+        {
+          "hole": 6,
+          "name": "Rocky Mountain",
+          "par": 2,
+          "score": 1,
+          "cue": "Use the right rock as a bank. Let gravity bring it down.",
+          "aim": "images/frontier/06.png",
+          "focus": "images/frontier/06-focus.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 39,
+            "backswing_seconds": 0.756,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [39]
+        },
+        {
+          "hole": 7,
+          "name": "Rotten Springs",
+          "par": 3,
+          "score": 3,
+          "cue": "After the penalty, centre the bend in the left rail from the tee. 72% went in. 99% went out.",
+          "aim": "images/frontier/07.png",
+          "focus": "images/frontier/07-focus.png",
+          "reference": {
+            "swing": 2,
+            "lie": "tee after out of bounds",
+            "observed_power_pct": 72,
+            "backswing_seconds": 1.896,
+            "outcome": "holed after penalty"
+          },
+          "recorded_swings_pct": [99, 72],
+          "penalty_strokes": 1,
+          "miss": "images/frontier/07-out.png"
+        },
+        {
+          "hole": 8,
+          "name": "Shifty Bill’s Fort",
+          "par": 3,
+          "score": 2,
+          "cue": "Keep the default line over the ramp. Finish from the corner.",
+          "aim": "images/frontier/08.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 99,
+            "backswing_seconds": 1.905,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [99, 31]
+        },
+        {
+          "hole": 9,
+          "name": "Lighthouse Bay",
+          "par": 2,
+          "score": 2,
+          "cue": "Start straight at the lighthouse. Let it cross the bridge.",
+          "aim": "images/frontier/09.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 93,
+            "backswing_seconds": 1.833,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [93, 25]
+        },
+        {
+          "hole": 10,
+          "name": "Riverboat Cruise",
+          "par": 3,
+          "score": 2,
+          "cue": "Shoot between the deck pins towards the chute. Use the left exit.",
+          "aim": "images/frontier/10.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 88,
+            "backswing_seconds": 1.694,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [88, 39]
+        },
+        {
+          "hole": 11,
+          "name": "Two Post Pass",
+          "par": 2,
+          "score": 1,
+          "cue": "Put the aim line just right of the post. Its centre sat at x≈585 on a 1280 px frame.",
+          "aim": "images/frontier/11.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 74,
+            "backswing_seconds": 1.429,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [74]
+        },
+        {
+          "hole": 12,
+          "name": "Flown the Coop",
+          "par": 2,
+          "score": 1,
+          "cue": "Aim up the left bank, clear of the rocks. The pillar in the background sat at 64% of the frame width.",
+          "aim": "images/frontier/12.png",
+          "focus": "images/frontier/12-focus.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 51,
+            "backswing_seconds": 1.008,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [51],
+          "motion": "images/frontier/12-roll.jpg"
+        },
+        {
+          "hole": 13,
+          "name": "Horseshoe Hill",
+          "par": 2,
+          "score": 1,
+          "cue": "Climb the outer curve. At 85% we rolled back. Near full power carried it around.",
+          "aim": "images/frontier/13.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 99,
+            "backswing_seconds": 1.907,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [99]
+        },
+        {
+          "hole": 14,
+          "name": "Frontier Saloon",
+          "par": 3,
+          "score": 2,
+          "cue": "Watch the rotating card. Time the opening for ball arrival. Check a fresh cycle when the light changes.",
+          "aim": "images/frontier/14.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 74,
+            "backswing_seconds": 1.419,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [74, 23],
+          "motion": "images/frontier/14-motion.jpg"
+        },
+        {
+          "hole": 15,
+          "name": "The Old Well",
+          "par": 3,
+          "score": 3,
+          "cue": "Line up with the plank left of the sign. From left of the well, bank off the outside rail.",
+          "aim": "images/frontier/15.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 83,
+            "backswing_seconds": 1.604,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [83, 48, 33]
+        },
+        {
+          "hole": 16,
+          "name": "Graveyard Shift",
+          "par": 2,
+          "score": 1,
+          "cue": "Bank left. Put the church door at 75% of the frame width and the right edge of the left gravestone at 48%.",
+          "aim": "images/frontier/16.png",
+          "focus": "images/frontier/16-focus.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 78,
+            "backswing_seconds": 2.012,
+            "outcome": "ace"
+          },
+          "recorded_swings_pct": [78]
+        },
+        {
+          "hole": 17,
+          "name": "Main Street",
+          "par": 2,
+          "score": 2,
+          "cue": "Go just left of the dip, then putt back gently.",
+          "aim": "images/frontier/17.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 53,
+            "backswing_seconds": 1.019,
+            "outcome": "follow-up needed"
+          },
+          "recorded_swings_pct": [53, 22]
+        },
+        {
+          "hole": 18,
+          "name": "The Gambler",
+          "par": 3,
+          "score": 3,
+          "cue": "Use the left rail towards the roulette wheel. One swing scored three. Wait for the card.",
+          "aim": "images/frontier/18.png",
+          "reference": {
+            "swing": 1,
+            "lie": "tee",
+            "observed_power_pct": 95,
+            "backswing_seconds": 2.277,
+            "outcome": "three strokes awarded"
+          },
+          "recorded_swings_pct": [95]
+        }
+      ]
+    }
+  ]
+}
